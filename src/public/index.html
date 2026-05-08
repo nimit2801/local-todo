@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>today</title>
+  <link rel="stylesheet" href="zen.css" />
+</head>
+<body>
+  <main>
+    <header>
+      <h1>today</h1>
+    </header>
+
+    <form id="add-form">
+      <input
+        id="new-todo"
+        type="text"
+        placeholder="what needs doing…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </form>
+
+    <ul id="pending-list" class="todo-list"></ul>
+
+    <details id="done-section">
+      <summary id="done-toggle">done</summary>
+      <ul id="done-list" class="todo-list"></ul>
+    </details>
+  </main>
+
+  <script src="zen.js"></script>
+</body>
+</html>

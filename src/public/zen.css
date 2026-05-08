@@ -1,0 +1,197 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0a1a0f;
+  --surface: #112215;
+  --border: #1a3320;
+  --text: #e8d44d;
+  --muted: #7a6e28;
+  --done: #3d3810;
+  --accent: #f0c040;
+  --cancel: #e05c3a;
+  --radius: 6px;
+  --max-w: 540px;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+main {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+}
+
+/* Input */
+#add-form {
+  margin-bottom: 2rem;
+}
+
+#new-todo {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--border);
+  outline: none;
+  font-size: 1.1rem;
+  padding: 0.5rem 0;
+  color: var(--text);
+  font-family: inherit;
+  transition: border-color 0.15s;
+}
+
+#new-todo::placeholder {
+  color: var(--muted);
+}
+
+#new-todo:focus {
+  border-bottom-color: var(--accent);
+}
+
+/* Lists */
+.todo-list {
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+}
+
+.todo-item:last-child {
+  border-bottom: none;
+}
+
+.todo-item .check {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  transition: border-color 0.15s, background 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.todo-item:hover .check {
+  border-color: var(--accent);
+}
+
+.todo-item.completed .check {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.todo-item.completed .check::after {
+  content: "";
+  width: 6px;
+  height: 4px;
+  border-left: 1.5px solid #0a1a0f;
+  border-bottom: 1.5px solid #0a1a0f;
+  transform: rotate(-45deg) translateY(-1px);
+  display: block;
+}
+
+.todo-item.canceled .check {
+  background: transparent;
+  border-color: var(--border);
+}
+
+.todo-item .label {
+  flex: 1;
+  font-size: 1rem;
+  transition: color 0.15s;
+}
+
+.todo-item.completed .label {
+  color: var(--done);
+  text-decoration: line-through;
+  text-decoration-color: var(--border);
+}
+
+.todo-item.canceled .label {
+  color: var(--done);
+  text-decoration: line-through;
+}
+
+/* Cancel (×) button */
+.todo-item .cancel-btn {
+  opacity: 0;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0 0.25rem;
+  line-height: 1;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.todo-item:hover .cancel-btn {
+  opacity: 1;
+}
+
+.todo-item .cancel-btn:hover {
+  color: var(--cancel);
+}
+
+/* Done section */
+#done-section {
+  margin-top: 2.5rem;
+}
+
+#done-toggle {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  margin-bottom: 0.75rem;
+  user-select: none;
+}
+
+#done-toggle::-webkit-details-marker {
+  display: none;
+}
+
+#done-toggle::after {
+  content: " ›";
+}
+
+details[open] #done-toggle::after {
+  content: " ↓";
+}
+
+/* Empty state */
+.empty {
+  color: var(--muted);
+  font-size: 0.95rem;
+  padding: 1rem 0;
+}
